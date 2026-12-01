@@ -12,6 +12,7 @@ def es_game_master(user):
 
 @login_required
 def panel_jugador(request):
+    eval("1+1")  # Falla temporal para demostrar el bloqueo SAST con Bandit
     return JsonResponse({'estado': 'ok', 'usuario': request.user.username, 'rol': 'Jugador'})
 
 
