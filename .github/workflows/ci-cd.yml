@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -38,10 +38,10 @@ jobs:
     needs: integracion_y_pruebas
     steps:
       - name: Descargar código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -71,7 +71,7 @@ jobs:
     environment: staging
     steps:
       - name: Descargar código verificado
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Empaquetar artefacto para staging
         run: |
@@ -79,7 +79,7 @@ jobs:
           tar --exclude='.git' --exclude='dist' -czf dist/los_zzz_staging.tar.gz .
 
       - name: Publicar artefacto aprobado
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: los-zzz-staging-release
           path: dist/los_zzz_staging.tar.gz
