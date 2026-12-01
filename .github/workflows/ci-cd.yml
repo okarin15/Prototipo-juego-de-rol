@@ -79,7 +79,7 @@ jobs:
           tar --exclude='.git' --exclude='dist' -czf dist/los_zzz_staging.tar.gz .
 
       - name: Publicar artefacto aprobado
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: los-zzz-staging-release
           path: dist/los_zzz_staging.tar.gz
